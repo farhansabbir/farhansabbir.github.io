@@ -1,38 +1,13 @@
-document.addEventListener('DOMContentLoaded', function() {
-    document.getElementById('print-cv').addEventListener('click', function() {
-      const collapseElements = document.querySelectorAll('.collapse');
-      collapseElements.forEach(function(element) {
-        new bootstrap.Collapse(element, {
-          toggle: false
-        }).show();
-      });
-      
-      // Allow time for sections to expand before printing
-      setTimeout(function() {
-        window.print();
-      }, 500);
-    });
-
-    window.addEventListener('load', function() {
-      const computedStyle = getComputedStyle(document.documentElement);
-      const primaryColor = computedStyle.getPropertyValue('--primary-color').trim().substring(1);
-      const activityGraph = document.getElementById('github-activity-graph');
-      activityGraph.src = `https://github-readme-activity-graph.vercel.app/graph?username=farhansabbir&custom_title=Contributions%20Activity&bg_color=ffffff&color=${primaryColor}&line=${primaryColor}`;
-    });
-
-    const cardsToToggle = document.querySelectorAll('#experience .card, #testimonials .card');
-    cardsToToggle.forEach(card => {
-      const collapseEl = card.querySelector('.collapse');
-      if (collapseEl) {
-        const bsCollapse = new bootstrap.Collapse(collapseEl, {
-          toggle: false
-        });
-        card.addEventListener('mouseenter', () => {
-          bsCollapse.show();
-        });
-        card.addEventListener('mouseleave', () => {
-          bsCollapse.hide();
-        });
-      }
-    });
+// "Save CV as PDF": open every collapsed part, then the browser's print dialog (choose "Save as PDF").
+document.getElementById('print-cv').addEventListener('click', function () {
+  document.querySelectorAll('details').forEach(function (d) { d.open = true; });
+  window.print();
 });
+
+// On a narrow screen the contributions calendar scrolls sideways: start it at the latest months.
+var cal = document.querySelector('.calendar');
+if (cal) {
+  var toEnd = function () { cal.scrollLeft = cal.scrollWidth; };
+  var img = cal.querySelector('img');
+  if (img.complete) toEnd(); else img.addEventListener('load', toEnd);
+}
